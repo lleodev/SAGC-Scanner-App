@@ -1,3 +1,4 @@
+import { StatusBar } from "expo-status-bar";
 import { useDarkMode } from "hooks/useDarkMode";
 import React from "react";
 import { View, ViewProps } from "react-native"
@@ -8,12 +9,12 @@ interface BaseViewProps extends ViewProps
 }
 
 const ThemedView: React.FC<BaseViewProps> = ({ className, style, children, type, ...rest }) => {
-    const { theme, toggleTheme } = useDarkMode()
+    const { mode, toggleTheme } = useDarkMode()
 
     return (
-        <View className={( theme == 'dark'? ( type == 'foreground' ?  " bg-[#0d0d0d] " : " bg-[#000000] " ) : ( type == 'foreground' ?  " bg-white ": " bg-[#f5f5f5] " )) + "  " + className} style={style} {...rest}>
-            {children}
-        </View>
+        <View className={( mode == 'dark'? ( type == 'foreground' ?  " bg-[#0d0d0d] " : " bg-[#000000] " ) : ( type == 'foreground' ?  " bg-white ": " bg-[#f5f5f5] " )) + "  " + className} style={style} {...rest}>
+            {children} 
+        </View> 
     )
 }
 

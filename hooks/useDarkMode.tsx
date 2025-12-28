@@ -5,7 +5,7 @@ import { Appearance, useColorScheme } from "react-native";
 type Theme = 'light' | 'dark'
 
 interface ThemeContextProps {
-    theme : Theme
+    mode : Theme
     toggleTheme : () => void
 }
 
@@ -14,7 +14,7 @@ const ThemeContext = createContext<ThemeContextProps | undefined>(undefined)
 export const ThemeProvider : React.FC< {children : ReactNode } > = ({ children }) => {
     
     const colorScheme = useColorScheme()
-    const [ theme, setTheme ] = useState<Theme>(colorScheme === 'dark' ? 'dark' : 'light' )
+    const [ mode, setTheme ] = useState<Theme>(colorScheme === 'dark' ? 'dark' : 'light' )
 
     useEffect(() => {
         setTheme(colorScheme === 'dark' ? 'dark' : 'light')
@@ -25,7 +25,7 @@ export const ThemeProvider : React.FC< {children : ReactNode } > = ({ children }
     }
 
     return (
-        <ThemeContext.Provider value={{theme, toggleTheme}}>
+        <ThemeContext.Provider value={{mode, toggleTheme}}>
             {children}
         </ThemeContext.Provider>
     )
