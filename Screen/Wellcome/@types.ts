@@ -1,0 +1,1 @@
+export type AccountType = 'client' | 'agent' | 'enterprise' | 'none'

@@ -6,18 +6,19 @@ import ShadowView from "components/ShadowView";
 import ThemedView from "components/ThemedView";
 import React from "react";
 import { ScrollView, Text, TouchableHighlight } from "react-native";
+import { AccountType } from "./@types";
 
 const Wellcome: React.FC<{}> = () => 
 {
 
-    const [ selected, setSelected ] = React.useState< 'client' | 'agent' | 'enterprise' | 'none'>("none")
+    const [ selected, setSelected ] = React.useState<AccountType>("none")
     const [ agent, setAgent ] = React.useState<boolean>(false)
     const [ enterprise, setEnterprise ] = React.useState<boolean>(false)
     const [ loading, setLoading ] = React.useState<boolean>(false)
 
     const Navigator = useNavigation<any>()
 
-    function set(selected: 'client' | 'agent' | 'enterprise' | 'none')
+    function set(selected: AccountType)
     {
         setSelected(selected);
     }
@@ -27,7 +28,7 @@ const Wellcome: React.FC<{}> = () =>
         setLoading(true)
         if (selected != 'none')
         {
-            Navigator.navigate('Signup')
+            Navigator.navigate('Signup', { selected })
             setLoading(false)
         }
     }
