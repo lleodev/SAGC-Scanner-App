@@ -7,7 +7,7 @@ export const Button: React.FC<ButtonProps> = ({ onPress, disabled, loading, name
         underlayColor={'none'}
         activeOpacity={0.5}
         onPress={onPress}
-        // disabled={disabled}
+        disabled={disabled || loading}
         style={{ backgroundColor: disabled ? 'silver': '#005456' }}
             className={`flex w-full rounded-md p-4 py-5 justify-center items-center`}
             >

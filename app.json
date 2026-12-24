@@ -1,36 +1,35 @@
 {
   "expo": {
-    "name": "gas-connect",
-    "slug": "gas-connect",
+    "name": "sagc-scanner",
+    "slug": "sagc-scanner",
     "version": "1.0.0",
-
     "web": {
       "favicon": "./assets/favicon.png"
     },
-
     "experiments": {
       "tsconfigPaths": true
     },
-
-    "plugins": [],
-
+    "plugins": [
+      "expo-audio",
+      "expo-asset"
+    ],
     "orientation": "portrait",
-    "icon": "./assets/gas-connect-logo.png",
-
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-
     "splash": {
-      "image": "./assets/gas-connect-logo.png",
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#005456"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/gas-connect-logo.png",
+        "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#005456"
       }
     }
